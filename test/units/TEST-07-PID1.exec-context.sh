@@ -556,3 +556,8 @@ systemd-run --wait --pipe \
         (! /root/noexec/mnt/true)
         /root/exec/mnt/true
     '
+
+# Test that spamming systemd with notifications fails
+if systemctl --version | grep "+BPF_SOCK_READ_XATTR" >/dev/null && kernel_supports_lsm bpf; then
+    (! systemd-run --wait --pipe -p Type=notify -p NotifyAccess=all /bin/bash -c 'for i in {1..100}; do systemd-notify --ready; done')
+fi

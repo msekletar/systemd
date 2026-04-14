@@ -653,6 +653,12 @@ executables += [
                 'type' : 'manual',
         },
         core_test_template + {
+                'sources' : files('test-bpf-socket-ratelimit.c'),
+                'dependencies' : common_test_dependencies + libbpf_cflags,
+                'conditions' : ['ENABLE_BPF_SOCKET_RATELIMIT'],
+                'bpf_programs' : ['socket-ratelimit'],
+        },
+        core_test_template + {
                 'sources' : files('test-bpf-token.c'),
                 'dependencies' : common_test_dependencies + libbpf_cflags,
                 'conditions' : ['BPF_FRAMEWORK'],
